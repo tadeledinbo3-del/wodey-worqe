@@ -321,4 +321,50 @@ aiMsg(L("Hello! I am your offline helper. Say \"help\" to see what I can do.","á
 
 document.getElementById("langbtn").onclick=function(){setLang(LANG==="am"?"en":"am")};
 applyLang();startTr();
-</script><script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script></body></html>
+</script><script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script><!-- WODEY WORQE SPLASH SCREEN -->
+<style>
+#wodeySplash {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #00134d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.8s ease;
+}
+
+#wodeySplash img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+#wodeySplash.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+</style>
+
+<div id="wodeySplash">
+  <img
+    src="./photo_1_2026-12-30_12-06-00.jpg"
+    alt="Wodey Worqe - Time Is Gold"
+  >
+</div>
+
+<script>
+window.addEventListener("load", function () {
+  setTimeout(function () {
+    const splash = document.getElementById("wodeySplash");
+    if (splash) {
+      splash.classList.add("hide");
+      setTimeout(function () {
+        splash.remove();
+      }, 900);
+    }
+  }, 4000);
+});
+</script>
+<!-- END WODEY WORQE SPLASH --></body></html>
